@@ -1,0 +1,44 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model users {
+  user_id  Int    @id @default(autoincrement())
+  username String @unique
+  email    String @unique
+  password String
+}
+
+model companies {
+  company_id         Int       @id @default(autoincrement())
+  name               String?
+  logo               String?
+  industry           String?
+  website_url        String?
+  glassdoor_rating   Float?
+  ambitionbox_rating Float?
+  created_at         DateTime  @default(now())
+  updated_at         DateTime  @default(now())
+  reviews            reviews[]
+}
+
+model reviews {
+  review_id      Int       @id @default(autoincrement())
+  company_id     Int
+  companyReviews companies @relation(fields: [company_id], references: [company_id])
+  title          String?
+  description    String?
+  role           String?
+  review_date    String?
+  location       String?
+}
