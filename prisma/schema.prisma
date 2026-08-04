@@ -33,12 +33,12 @@ model companies {
 }
 
 model reviews {
-  review_id      Int       @id @default(autoincrement())
-  company_id     Int
-  companyReviews companies @relation(fields: [company_id], references: [company_id])
-  title          String?
-  description    String?
-  role           String?
-  review_date    String?
-  location       String?
+  review_id   Int       @id @default(autoincrement())
+  title       String?
+  description String?
+  role        String?
+  review_date String?
+  location    String?
+  company_id  Int
+  companies   companies @relation(fields: [company_id], references: [company_id])
 }
