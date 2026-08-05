@@ -26,12 +26,12 @@ CREATE TABLE "companies" (
 -- CreateTable
 CREATE TABLE "reviews" (
     "review_id" SERIAL NOT NULL,
-    "company_id" INTEGER NOT NULL,
     "title" TEXT,
     "description" TEXT,
     "role" TEXT,
     "review_date" TEXT,
     "location" TEXT,
+    "company_id" INTEGER NOT NULL,
 
     CONSTRAINT "reviews_pkey" PRIMARY KEY ("review_id")
 );
