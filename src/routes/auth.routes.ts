@@ -78,6 +78,7 @@ router.post("/sign-in", async (req, res) => {
     const accecssToken = jwt.sign(
       { id: isUserExist.user_id },
       config.JWT_SECRET as string,
+      { expiresIn: config.EXPIRES_IN },
     );
 
     return successResponse(
